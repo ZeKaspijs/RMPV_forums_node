@@ -1,0 +1,55 @@
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb m-0">
+			<li class="breadcrumb-item"><a href="/">Home</a></li>
+			<li class="breadcrumb-item active" aria-current="page"><%= categoryData.title %></li>
+		</ol>
+	</nav>
+	<% if ((loggedIn && !admin && !categoryData.options.disablePosts) || (loggedIn && admin)) { %>
+		<form action="/category/<%= categoryData.slug %>/new-post" method="GET">
+			<button type="submit" class="btn btn-primary">New Post</button>
+		</form>
+	<% } %>
+</div>
+<div class="container-fluid bg-white mb-3 p-4 p-md-5 shadow text-center">
+	<h2><%= categoryData.title %></h2>
+	<p><%= categoryData.description %></p>
+</div>
+<div>
+	<% posts.forEach(post => { %>
+		<div class="container-fluid bg-white p-3 shadow mb-1">
+			<table class="table table-borderless mb-0">
+				<tbody>
+					<tr class="d-flex flex-column flex-md-row">
+						<td class="col-md-4 text-center text-md-start d-flex flex-column justify-content-center">
+							<h5><a href="/category/<%= categoryData.slug %>/post/<%= post.slug %>"><%= post.title %></a></h5>
+							<div class="d-flex justify-content-center justify-content-md-start align-items-center">
+								<p><%= post.author %></p>
+								<p class="text-muted ms-2"><%= moment(post.created_at).fromNow() %></p>
+							</div>
+						</td>
+						<td class="col-md-4 text-center d-flex flex-column justify-content-center">
+							<p><%= post.views %> Views</p>
+						</td>
+						<% if (post.latest_comment_user_id) { %>
+							<td class="col-md-4 d-flex flex-column justify-content-center">
+								<div class="d-flex justify-content-center justify-content-md-start align-items-center">
+									<div class="profile-container">
+										<img class="profile-image" src="<%= post.latest_comment_image %>">
+										<div id="status-<%= post.latest_comment_user_id %>" class="status-indicator"></div>
+									</div>
+									<div class="ms-2">
+										<h5>Latest Comment</h5>
+										<p>By <a class="text-decoration-none" href="/user/<%= post.latest_comment_username %>"><%= post.latest_comment_username %></a></p>
+										<p class="text-muted"><%= moment(post.latest_comment_created_at).fromNow() %></p>
+									</div>
+								</div>
+							</td>
+						<% } %>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	<% }) %>
+</div>

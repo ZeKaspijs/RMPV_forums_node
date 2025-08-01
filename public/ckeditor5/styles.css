@@ -1,0 +1,57 @@
+/* Ensure the white box contains the floated elements */
+.container-fluid.bg-white {
+    overflow: hidden; /* Contains floated elements */
+}
+
+/* Figure block display and centering */
+figure {
+    display: table;
+}
+
+figure.media {
+    display: block;
+    height: auto;
+    width: 600px;
+}
+
+/* Responsive image */
+p img, figure img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Image caption styling */
+figure figcaption {
+    background-color: #f7f7f7;
+    padding: 0.6em;
+    font-size: 0.75em;
+    text-align: center;
+    display: table-caption;
+    caption-side: bottom;
+}
+
+/* Image wrap styling */
+figure.image-style-align-left, .image-style-align-left {
+    float: left;
+    margin-right: 1em;
+}
+
+figure.image-style-align-right, .image-style-align-right {
+    float: right;
+    margin-left: 1em;
+}
+
+/* Image block styling */
+figure.image-style-block-align-left {
+	margin-left: 0;
+	margin-right: auto;
+}
+
+figure.image-style-align-center {
+    margin: 0 auto;
+}
+
+figure.image-style-block-align-right {
+	margin-right: 0;
+	margin-left: auto;
+}

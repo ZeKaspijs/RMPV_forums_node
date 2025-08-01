@@ -1,0 +1,101 @@
+<head>
+	<link rel="stylesheet" href="/ckeditor5/styles.css">
+</head>
+
+<%- include('../partials/ckeditor-utils') %>
+
+<nav aria-label="breadcrumb">
+	<ol class="breadcrumb mb-2">
+		<li class="breadcrumb-item"><a href="/">Home</a></li>
+		<li class="breadcrumb-item"><a href="/category/<%= categoryData.slug %>"><%= categoryData.title %></a></li>
+		<li class="breadcrumb-item active" aria-current="page"><%= postData.title %></li>
+	</ol>
+</nav>
+<div class="container-fluid bg-white mb-3 p-4 p-md-5 shadow">
+	<h2><%= postData.title %></h2>
+	<div class="d-flex flex-column flex-md-row">
+		<p><%= postData.author %></p>
+		<p class="text-muted ms-md-1"><%= moment(postData.created_at).format('MMMM Do YYYY') %></p>
+	</div>
+	<hr>
+	<%- postData.content %>
+	<hr>
+	<div class="d-flex align-items-center">
+		<% if(loggedIn) { %>
+			<% if (postData.user_liked) { %>
+				<span class="material-icons me-1" id="likeButton" style="cursor: pointer; color: #BB271A" data-post-id="<%= postData.id %>">favorite</span>
+			<% } else { %>
+				<span class="material-icons me-1" id="likeButton" style="cursor: pointer; color: #BB271A" data-post-id="<%= postData.id %>">favorite_border</span>
+			<% } %>
+		<% } else { %>
+			<span class="material-icons me-1" style="color: #BB271A">favorite_border</span>
+		<% } %>
+		<p id="likeCount"><%= postData.likes %></p>
+	</div>
+</div>
+<div class="container-fluid bg-white mb-3 p-4 p-md-5 shadow">
+	<h2>Comments</h2>
+	<hr>
+	<% if(!loggedIn) { %>
+		<div class="text-center py-2">
+			<p>To leave a comment, you must login by clicking the login button below.</p>
+			<a href="/login"><button type="button" class="btn btn-primary mt-2">Log In</button></a>
+		</div>
+	<% } else if (postData.options.disableComments) { %>
+		<div>
+			<p>Comments are disabled in this post.</p>
+		</div>
+	<% } else { %>
+		<form id="new-comment-form" data-slug-category="<%= categoryData.slug %>" data-slug-post="<%= postData.slug %>">
+			<div class="mb-3">
+				<textarea id="commentEditor"></textarea>
+			</div>
+			<button type="submit" class="btn btn-primary d-flex justify-content-center align-items-center" id="submit">
+				<span id="buttonText">Submit</span>
+				<div id="loadingSpinner" class="spinner-border text-light" role="status" style="display: none;">
+					<span class="visually-hidden">Loading...</span>
+				</div>
+			</button>
+		</form>
+	<% } %>
+	<hr>
+	<% postComments.forEach(comment => { %>
+		<div class="mb-3">
+			<div class="d-flex align-items-center justify-content-between mb-3">
+				<div class="d-flex">
+					<img class="profile-image" src="<%= comment.user_image %>">
+					<div class="ms-2">
+						<div class="d-flex flex-column flex-md-row align-items-md-center">
+							<% if (postData.author === comment.user_name) { %>
+								<span class="badge bg-secondary me-md-1">Author</span>
+							<% } %>
+							<p><%= comment.user_name %></p>
+						</div>
+						<p class="text-muted"><%= moment(comment.created_at).fromNow() %></p>
+					</div>
+				</div>
+			</div>
+			<div>
+				<%- comment.content %>
+			</div>
+		</div>
+	<% }) %>
+	<div class="pagination-buttons">
+		<% if (pagination.page <= pagination.endPage) { %>
+			<% for (let i = pagination.startPage; i < pagination.page; i++) { %>
+				<a href="?page=<%= i %>" class="btn btn-secondary"><%= i %></a>
+			<% } %>
+
+			<% if (pagination.endPage > 1) { %>
+				<a class="btn btn-primary"><%= pagination.page %></a>
+			<% } %>
+
+			<% for (let i = pagination.page; i < pagination.endPage; i++) { %>
+				<a href="?page=<%= i + 1 %>" class="btn btn-secondary"><%= i + 1 %></a>
+			<% } %>
+		<% } %>
+	</div>
+</div>
+
+<script src="/JS/likes.js"></script>
+<script type="module" src="/JS/newComment.js"></script>

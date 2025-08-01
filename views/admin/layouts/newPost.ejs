@@ -1,0 +1,58 @@
+<head>
+	<link rel="stylesheet" href="/CSS/forms.css">
+</head>
+
+<%- include('../../partials/ckeditor-utils'); %>
+
+<div class="container-fluid">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb mb-2">
+			<li class="breadcrumb-item"><a href="/admin/posts">Posts</a></li>
+			<li class="breadcrumb-item active" aria-current="page">New Post</li>
+		</ol>
+	</nav>
+	<div class="container-fluid bg-white mb-3 p-5 shadow">
+		<h2>New Post</h2>
+		<hr>
+		<form id="new-post-form">
+			<div class="mb-3">
+				<label for="title" class="form-label">Title</label>
+				<input type="text" class="form-control" id="title" placeholder="Enter Title">
+			</div>
+			<div class="mb-3">
+				<label for="description" class="form-label">Your Text</label>
+				<textarea id="postEditor"></textarea>
+			</div>
+			<div class="mb-3">
+				<select class="form-select" id="categoryList" aria-label="Default select example">
+					<% results.forEach(category => { %>
+						<option value="<%= category.id %>"><%= category.title %></option>
+					<% }); %>
+				</select>
+			</div>
+			<div class="mb-3">
+				<div class="form-check form-switch">
+					<input class="form-check-input" type="checkbox" id="disableComments">
+					<label class="form-check-label" for="disableComments">Disable Comments</label>
+				</div>
+			</div>
+			<button type="submit" class="btn btn-primary d-flex justify-content-center align-items-center" id="submit">
+				<span id="buttonText">Submit</span>
+				<div id="loadingSpinner" class="spinner-border text-light" role="status" style="display: none;">
+					<span class="visually-hidden">Loading...</span>
+				</div>
+			</button>
+
+			<div class="my-3" id="error"></div>
+		</form>
+	</div>
+</div>
+
+<%- include('../../partials/modal', { 
+	modalID: 'infoModal',
+	footerButtons: [
+		{ text: 'Close', class: 'btn-primary' }
+	]
+}) %>
+
+<script type="module" src="/JS/admin/newPost.js"></script>

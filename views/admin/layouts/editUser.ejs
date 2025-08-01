@@ -1,0 +1,50 @@
+<head>
+	<link rel="stylesheet" href="/CSS/forms.css">
+</head>
+
+<div class="container-fluid">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb mb-2">
+			<li class="breadcrumb-item"><a href="/admin/users">Users</a></li>
+			<li class="breadcrumb-item active" aria-current="page">Edit User</li>
+		</ol>
+	</nav>
+	<div class="container-fluid bg-white mb-3 p-5 shadow">
+		<h2>Edit User</h2>
+		<hr>
+		<form id="edit-user-form" data-id="<%= data.id %>" data-username="<%= data.username %>">
+			<div class="mb-3">
+				<label for="username" class="form-label">Username</label>
+				<input type="text" class="form-control" id="username" placeholder="Enter Username" value="<%= data.username %>">
+			</div>
+			<div class="mb-3">
+				<label for="email" class="form-label">Email</label>
+				<input type="email" class="form-control" id="email" placeholder="Enter Email" value="<%= data.email %>">
+			</div>
+			<div class="mb-3">
+				<label for="role" class="form-label">Select Role</label>
+				<select class="form-select" id="role" aria-label="Default select example">
+					<option value="user" selected>User</option>
+					<option value="admin">Admin</option>
+				</select>
+			</div>
+			<button type="submit" class="btn btn-primary d-flex justify-content-center align-items-center" id="submit">
+				<span id="buttonText">Save Changes</span>
+				<div id="loadingSpinner" class="spinner-border text-light" role="status" style="display: none;">
+					<span class="visually-hidden">Loading...</span>
+				</div>
+			</button>
+
+			<div class="my-3" id="error"></div>
+		</form>
+	</div>
+</div>
+
+<%- include('../../partials/modal', { 
+	modalID: 'infoModal',
+	footerButtons: [
+		{ text: 'Close', class: 'btn-primary' }
+	]
+}) %>
+
+<script src="/JS/admin/editUser.js"></script>

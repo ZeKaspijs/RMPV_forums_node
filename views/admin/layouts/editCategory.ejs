@@ -1,0 +1,53 @@
+<head>
+    <link rel="stylesheet" href="/CSS/forms.css">
+</head>
+
+<div class="container-fluid">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb mb-2">
+			<li class="breadcrumb-item"><a href="/admin/categories">Categories</a></li>
+			<li class="breadcrumb-item active" aria-current="page">Edit Category</li>
+		</ol>
+	</nav>
+	<div class="container-fluid bg-white mb-3 p-5 shadow">
+		<h2>Edit Category</h2>
+		<hr>
+		<form id="edit-category-form" data-category-slug="<%= data.slug %>" data-id="<%= data.id %>">
+			<div class="mb-3">
+				<label for="title" class="form-label">Title</label>
+				<input type="text" class="form-control" id="title" placeholder="Enter Title" value="<%= data.title %>">
+			</div>
+			<div class="mb-3">
+				<label for="description" class="form-label">Description</label>
+				<input type="text" class="form-control" id="description" placeholder="Enter Description" value="<%= data.description %>">
+			</div>
+			<div class="mb-3">
+				<div class="form-check form-switch">
+					<input class="form-check-input" type="checkbox" id="disablePosts" <%= data.options.disablePosts ? 'checked' : '' %>>
+					<label class="form-check-label" for="disablePosts">Disable Posts</label>
+				</div>
+			</div>			
+			<button type="submit" class="btn btn-primary d-flex justify-content-center align-items-center" id="submit">
+				<span id="buttonText">Save Changes</span>
+				<div id="loadingSpinner" class="spinner-border text-light" role="status" style="display: none;">
+					<span class="visually-hidden">Loading...</span>
+				</div>
+			</button>
+
+			<div class="my-3" id="error"></div>
+		</form>
+	</div>
+</div>
+
+<%- include('../../partials/modal', { 
+	modalID: 'infoModal',
+	footerButtons: [
+		{ text: 'Close', class: 'btn-primary' }
+	]
+}) %>
+
+<script>
+	const editorData = data.content;
+</script>
+
+<script src="/JS/admin/editCategory.js"></script>

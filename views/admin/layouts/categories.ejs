@@ -1,0 +1,55 @@
+<div class="container-fluid bg-white p-4 p-md-5 shadow">
+	<div class="d-flex align-items-center justify-content-between form-floating mb-3">
+		<input type="search" class="form-control" id="searchBar" placeholder="Search">
+		<label for="searchBar">Search</label>
+		<a href="/admin/categories/new-category" class="btn btn-success ms-2"><span class="material-icons align-middle">add</span></a>
+	</div>
+	<div style="width: 100%; overflow-x: auto;">
+		<table class="container-fluid table table-striped table-bordered m-0" style="min-width: 950px;">
+			<thead>
+				<tr>
+					<th>Title</th>
+					<th>Description</th>
+					<th>Category Options</th>
+					<th>Options</th>
+				</tr>
+			</thead>
+			<tbody>
+				<% results.forEach(category => { %>
+					<tr>
+						<td><%= category.title %></td>
+						<td><%= category.description %></td>
+						<td><% Object.entries(category.options).forEach(([key, value]) => { %>
+							<p><strong><%= key %>:</strong> <%= value %></p>
+						<% }); %></td>
+						<td>
+							<a href="/admin/category/<%= category.slug %>/edit-category" class="btn btn-primary">
+								<span class="material-icons align-middle">edit</span>
+							</a>
+							<button class="btn btn-danger" id="delete-category" data-id="<%= category.id %>">
+								<span class="material-icons align-middle">delete</span>
+							</button>
+						</td>
+					</tr>
+				<% }) %>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<%- include('../../partials/modal', { 
+	modalID: 'confirmModal',
+	footerButtons: [
+		{ text: 'No', class: 'btn-secondary' },
+		{ text: 'Yes', class: 'btn-primary' }
+	]
+}) %>
+
+<%- include('../../partials/modal', { 
+	modalID: 'infoModal',
+	footerButtons: [
+		{ text: 'Close', class: 'btn-primary' }
+	]
+}) %>
+
+<script src="/JS/admin/categories.js"></script>

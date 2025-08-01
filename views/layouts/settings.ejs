@@ -1,0 +1,97 @@
+<head>
+	<link rel="stylesheet" href="/CSS/settings.css">
+</head>
+
+<div class="container-fluid">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="/">Home</a></li>
+			<li class="breadcrumb-item active" aria-current="page">Settings</li>
+		</ol>
+	</nav>
+	<div class="container-fluid bg-white p-5 shadow">
+		<h3 class="align-items-center">Settings</h3>
+		<ul class="nav nav-pills my-3" id="pills-tab" role="tablist">
+			<li class="nav-item" role="presentation">
+				<button class="nav-link active" id="pills-account-tab" data-bs-toggle="pill" data-bs-target="#pills-account" type="button" role="tab" aria-controls="pills-account" aria-selected="true">Account Settings</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="pills-security-tab" data-bs-toggle="pill" data-bs-target="#pills-security" type="button" role="tab" aria-controls="pills-security" aria-selected="false">Security</button>
+			</li>
+		</ul>
+		<div class="tab-content" id="pills-tab-content">
+			<div class="tab-pane fade show active" id="pills-account" role="tabpanel" aria-labelledby="pills-account-tab">
+				<div class="row">
+					<div class="col-lg-5">
+						<form id="account-settings-form" data-image="<%= userData.image %>">
+							<div class="mb-3">
+								<div class="profile-picture-label pb-2">
+									<span class="text-dark">Profile Picture</span>
+								</div>
+								<div class="img-container">
+									<img id="preview-image" src="<%= userData.image %>" class="img-thumbnail" alt="profile-picture">
+									<div class="overlay">Click To Upload</div>
+									<input name="profileImage" type="file" id="file-input" style="display: none;" accept="image/*">
+								</div>
+							</div>									
+							<div class="mb-3">
+								<label for="username" class="form-label">Username</label>
+								<input type="text" class="form-control" id="username" placeholder="Enter your username" value="<%= userData.username %>">
+							</div>
+							<div class="mb-3">
+								<label for="email" class="form-label">Email</label>
+								<input type="email" class="form-control" id="email" placeholder="Enter your email" value="<%= userData.email %>">
+							</div>
+							<button type="submit" class="btn btn-primary">Save Changes</button>
+							<button type="reset" id="reset-changes" class="btn text-danger">Reset Changes</button>
+						</form>
+					</div>
+				</div>
+			</div>
+			<div class="tab-pane fade" id="pills-security" role="tabpanel" aria-labelledby="pills-security-tab">
+				<div class="row">
+					<div class="col-lg-5 mb-4">
+						<form id="security-form">
+							<div class="mb-3">
+								<label for="oldPassword" class="form-label">Old Password</label>
+								<input type="password" class="form-control" id="oldPassword" placeholder="Enter your old password">
+							</div>
+							<div class="mb-3">
+								<label for="newPassword" class="form-label">New Password</label>
+								<input type="password" class="form-control" id="newPassword" placeholder="Enter your new password">
+							</div>
+							<button type="submit" class="btn btn-primary">Reset Password</button>
+						</form>
+					</div>
+					<div class="col-lg-7">
+						<div class="delete-account-label pb-2">
+							<span class="text-danger">Delete Account</span>
+						</div>
+						<div class="alert alert-warning d-flex align-items-center" role="alert">
+							<span class="material-icons me-2">warning</span>
+							Once you delete your account, there is no going back. Please be certain.
+						</div>
+						<button type="button" onclick="showModal('confirmModal', 'Account Deletion', 'Are you sure you want to delete your account?');" class="btn btn-danger">Delete Account</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<%- include('../partials/modal', { 
+	modalID: 'infoModal', 
+	footerButtons: [
+		{ text: 'Close', class: 'btn-primary' }
+	]
+}) %>
+
+<%- include('../partials/modal', { 
+	modalID: 'confirmModal',
+	footerButtons: [
+		{ text: 'No', class: 'btn-secondary' },
+		{ text: 'Yes', class: 'btn-primary' }
+	]
+}) %>
+
+<script src="/JS/settings.js"></script>

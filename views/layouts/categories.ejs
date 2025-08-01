@@ -1,0 +1,44 @@
+<div class="container-fluid bg-white mb-3 p-4 p-md-5 shadow text-center">
+	<h2>Welcome to Simple Forums</h2>
+	<p>Discuss Freely, Share Simply.</p>
+</div>
+<div>
+	<% if (categories.length < 1) { %>
+		<div class="container-fluid bg-white mb-3 p-4 p-md-5 shadow text-center">
+			<h2>No categories!</h2>
+			<p>Contact forums administration team to create one.</p>
+		</div>
+	<% } %>
+	<% categories.forEach(category => { %>
+		<div class="container-fluid bg-white p-3 shadow mb-1">
+			<table class="table table-borderless mb-0">
+				<tbody>
+					<tr class="d-flex flex-column flex-md-row">
+						<td class="col-md-4 text-center text-md-start d-flex flex-column justify-content-center">
+							<h5><a href="/category/<%= category.slug %>"><%= category.title %></a></h5>
+							<p><%= category.description %></p>
+						</td>
+						<td class="col-md-4 text-center d-flex flex-column justify-content-center">
+							<p><%= category.post_count %> Posts</p>
+						</td>
+						<% if (category.latest_post_title) { %>
+							<td class="col-md-4 d-flex flex-column justify-content-center">
+								<div class="d-flex justify-content-center justify-content-md-start align-items-center">
+									<div class="profile-container">
+										<img class="profile-image" src="<%= category.latest_post_image %>">
+										<div id="status-<%= category.latest_post_user_id %>" class="status-indicator"></div>
+									</div>
+									<div class="ms-2">
+										<h5><a href="/category/<%= category.slug %>/post/<%= category.latest_post_slug %>"><%= category.latest_post_title %></a></h5>
+										<p>By <a class="text-decoration-none" href="/user/<%= category.latest_post_username %>"><%= category.latest_post_username %></a></p>
+										<p class="text-muted"><%= moment(category.latest_post_created_at).fromNow() %></p>
+									</div>
+								</div>
+							</td>
+						<% } %>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	<% }) %>
+</div>

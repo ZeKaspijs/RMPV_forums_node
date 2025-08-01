@@ -1,0 +1,32 @@
+#error {
+	text-align: center;
+	list-style-type: none;
+}
+
+/* Animation for errors in forms */
+.slide-in {
+	animation: slideIn 0.5s ease-out forwards;
+}
+
+@keyframes slideIn {
+	from {
+		transform: translateY(-20px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+h3 {
+	font-family: 'Roboto', sans-serif;
+}
+
+#signup-form, #login-form, #forgot-password-form, #reset-password-form {
+	font-family: 'Lato', sans-serif;
+}
+
+div a {
+	text-decoration: none;
+}
